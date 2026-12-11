@@ -1,0 +1,49 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+/* Repeat table headings on subsequent pages */
+.shares-table thead {
+    display: table-header-group;
+}
+
+/* Keep individual rows together */
+.shares-table tr {
+    break-inside: avoid;
+}
+
+td.right-align,
+th.right-align {
+    text-align: right;
+}
+
+tbody.main-table-row-group {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+tr.main-table-row td {
+    border-top: black solid 1px;
+    padding-bottom: 10px;
+}
+
+table.shares-table {
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    width: 100%;
+}
+
+
+table.holdings-table {
+    table-layout: fixed;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+table.bordered-table,
+th.bordered-table,
+td.bordered-table {
+    border: black solid 1px;
+}

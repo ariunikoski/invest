@@ -20,6 +20,8 @@
         Add new Share
       %button.silver3d{onclick: "loadAllDividends()"}
         Load all dividends
+      %button.silver3d{onclick: "getSharesReport()"}
+        Produce Shares Report
       %div{ id: 'displayRowsFiltered', class: "rows_filtered_display"}
         No rows filtered out
     -if tools_style == 'Breakdown'

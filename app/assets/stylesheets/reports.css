@@ -47,3 +47,8 @@ th.bordered-table,
 td.bordered-table {
     border: black solid 1px;
 }
+
+.page-break {
+    break-before: page;
+    page-break-before: always;
+}

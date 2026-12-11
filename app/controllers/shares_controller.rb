@@ -161,4 +161,39 @@ class SharesController < ApplicationController
     share.update(active: params[:active])
     head :ok
   end
+
+  def shares_report
+    @report_time = Time.current
+    filename = "shares_report_#{Current.holder.name.parameterize(separator: '_')}_#{@report_time.strftime('%y_%m_%d')}.pdf"
+
+    #
+    # Note that header/footer_template cannot contain styles defined in
+    # external css such as report.css, it must be inline styles only
+    #   (except for the ferrum_report styles such as pageNumber, totalPages)
+    # the style must include a font-size.
+    header_template = render_to_string(
+      partial: 'share_report_header',
+      formats: [:html],
+      layout: false
+    )
+
+    footer_template = render_to_string(
+      partial: 'share_report_footer',
+      formats: [:html],
+      layout: false
+    )
+
+
+    @shares = Share.order(:name)
+    render ferrum_pdf: {
+        format: :A4,
+        display_header_footer: true,
+        header_template: header_template,
+        footer_template: footer_template,
+        margin_top: 1.5,
+        margin_bottom: 0.8
+      },
+      disposition: :attachement,
+      filename: filename
+  end
 end

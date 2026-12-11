@@ -21,6 +21,7 @@ default: &default
 
 development:
   <<: *default
+  username:  <%= `hostname`.strip == 'unikoski-HP-Laptop-14-ck0xxx' ? 'root' : 'ari' %>
   password:  <%= `hostname`.strip == 'unikoski-HP-Laptop-14-ck0xxx' ? 'Chook99$' : 'chook99' %>
   database:  <%= `hostname`.strip == 'unikoski-HP-Laptop-14-ck0xxx' ? 'invest_server' : 'invest_server_development' %>
 

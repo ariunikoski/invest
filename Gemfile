@@ -90,3 +90,5 @@ gem 'omniauth'
 gem 'omniauth-google-oauth2'
 gem 'google-apis-calendar_v3'
 gem 'signet'
+
+gem "ferrum_pdf", "~> 3.2"

@@ -21,9 +21,10 @@
       %th{style: "width: 27%"} Value
     - currency_totals = {}
     - @shares.each do |share|
+      - next unless share.total_holdings
       - next unless share.total_holdings > 0
       - current_price = share.currency == 'NIS' ? share.current_price/100 : share.current_price
-      - value = share.total_holdings * current_price
+      - value = share.total_holdings * (current_price || 0)
       - currency_totals[share.currency] = (currency_totals[share.currency] || 0) + value
       %tbody.main-table-row-group
         %tr.main-table-row

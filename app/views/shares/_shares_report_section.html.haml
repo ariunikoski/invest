@@ -1,24 +1,25 @@
--if detailed
-  %h1
-    Detailed 
--else
-  %h1
-    Summary 
+-report_section = detailed ? 'Detailed' : 'Summary' 
+%h1
+  = report_section
 %table.shares-table
   %thead
+    %tr
+      %th{colspan:6, style: "text-align: center, font-weight: bold"}
+        =report_section
     %tr
       %th{style: "width: 20%"} Name
       %th{style: "width: 11%"} Symbol
       %th{style: "width: 6%"} Currency
-      %th{style: "width: 18%"}
+      %th.right-align{style: "width: 18%"}
         Current
         %br
         Price
-      %th{style: "width: 18%"}
+      %th.right-align{style: "width: 18%"}
         Total
         %br
         Holdings
-      %th{style: "width: 27%"} Value
+      %th.right-align{style: "width: 27%"}
+        Value
     - currency_totals = {}
     - @shares.each do |share|
       - next unless share.total_holdings

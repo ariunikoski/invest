@@ -1,7 +1,9 @@
 %html
   %head
     %title Shares Report
-    = stylesheet_link_tag 'reports', media: 'all'
+    - # = stylesheet_link_tag 'reports', media: 'all'
+    %style
+      = @css.html_safe
   %body
     = render partial: 'shares_report_section', :locals => { detailed: false}
     .page-break

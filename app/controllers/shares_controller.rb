@@ -183,12 +183,9 @@ class SharesController < ApplicationController
       layout: false
     )
 
-    display_url = ENV['RAILS_ENV'] == 'production' ? 'https://unikoski.org:3001' : 'http://localhost:3000'
-
-    puts '>>> display_yrl = ', display_url
+    @css = File.read(Rails.root.join('app', 'assets', 'stylesheets', 'reports.css'))
     @shares = Share.order(:name)
     render ferrum_pdf: {
-        display_url: display_url,
         format: :A4,
         display_header_footer: true,
         header_template: header_template,

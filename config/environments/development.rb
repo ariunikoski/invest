@@ -71,6 +71,8 @@ Rails.application.configure do
 
   config.hosts << "onomatopoetically-noncataclysmic-glenda.ngrok-free.dev"
 
+  config.asset_host = "http://localhost:3000"
+
   # AUTHENTIATION
   config.require_authentication = false
 end

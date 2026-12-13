@@ -164,7 +164,7 @@ class SharesController < ApplicationController
 
   def shares_report
     @report_time = Time.current
-    filename = "shares_report_#{Current.holder.name.parameterize(separator: '_')}_#{@report_time.strftime('%y_%m_%d')}.pdf"
+    filename = "shares_report_#{ENV['RAILS_ENV']}_#{Current.holder.name.parameterize(separator: '_')}_#{@report_time.strftime('%y_%m_%d')}.pdf"
 
     #
     # Note that header/footer_template cannot contain styles defined in
@@ -183,9 +183,12 @@ class SharesController < ApplicationController
       layout: false
     )
 
+    display_url = ENV['RAILS_ENV'] == 'production' ? 'https://unikoski.org:3001' : 'http://localhost:3000'
 
+    puts '>>> display_yrl = ', display_url
     @shares = Share.order(:name)
     render ferrum_pdf: {
+        display_url: display_url,
         format: :A4,
         display_header_footer: true,
         header_template: header_template,
